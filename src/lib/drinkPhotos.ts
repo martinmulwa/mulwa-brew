@@ -3,31 +3,31 @@
  * Developed by MULWA (Kilimani, Nairobi, Kenya)
  */
 
-import baobabCoolerImg from '../assets/images/mb_baobab_cooler_1798036376216.jpg';
-import bluePeaSpritzImg from '../assets/images/mb_blue_pea_spritz_1798036350759.jpg';
-import cardamomNegroniImg from '../assets/images/mb_cardamom_negroni_1798036377817.jpg';
-import coastalCoconutSourImg from '../assets/images/mb_coastal_coconut_sour_1798036428554.jpg';
-import elgonHoneyFizzImg from '../assets/images/mb_elgon_honey_fizz_1798039876961.jpg';
-import guavaThymeSpritzImg from '../assets/images/mb_guava_thyme_spritz_1798036430916.jpg';
-import hibiscusSourImg from '../assets/images/mb_hibiscus_sour_1798036350073.jpg';
-import karenRosemarySourImg from '../assets/images/mb_karen_rosemary_sour_1798039877294.jpg';
-import kerichoBergamotMartiniImg from '../assets/images/mb_kericho_bergamot_martini_1798039879052.jpg';
-import kilimaniDawaImg from '../assets/images/mb_kilimani_dawa_1798036350848.jpg';
-import kirinyagaEspressoImg from '../assets/images/mb_kirinyaga_espresso_1798036429800.jpg';
-import kisumuGingerMuleImg from '../assets/images/mb_kisumu_ginger_mule_1798039879330.jpg';
-import lamuPineappleMuleImg from '../assets/images/mb_lamu_pineapple_mule_1798036399722.jpg';
-import lemongrassGimletImg from '../assets/images/mb_lemongrass_gimlet_1798036400638.jpg';
-import mangoChilliSourImg from '../assets/images/mb_mango_chilli_sour_1798036352723.jpg';
-import meruPlumBelliniImg from '../assets/images/mb_meru_plum_bellini_1798036402121.jpg';
-import mombasaTamarindColadaImg from '../assets/images/mb_mombasa_tamarind_colada_1798039878461.jpg';
-import naivashaPalomaImg from '../assets/images/mb_naivasha_paloma_1798036399200.jpg';
-import nakuruBerrySpritzImg from '../assets/images/mb_nakuru_berry_spritz_1798039878926.jpg';
-import passionSpritzImg from '../assets/images/mb_passion_spritz_1798036376236.jpg';
-import riftValleyFizzImg from '../assets/images/mb_rift_valley_fizz_1798036377450.jpg';
-import savannahMintImg from '../assets/images/mb_savannah_mint_1798036351564.jpg';
-import smokedChaiOldFashionedImg from '../assets/images/mb_smoked_chai_old_fashioned_1798036403006.jpg';
-import tamarindEspressoImg from '../assets/images/mb_tamarind_espresso_1798036376405.jpg';
-import turmericCitrusTonicImg from '../assets/images/mb_turmeric_citrus_tonic_1798036430101.jpg';
+import baobabCoolerImg from '../assets/images/mb_baobab_cooler_1798036376216.webp';
+import bluePeaSpritzImg from '../assets/images/mb_blue_pea_spritz_1798036350759.webp';
+import cardamomNegroniImg from '../assets/images/mb_cardamom_negroni_1798036377817.webp';
+import coastalCoconutSourImg from '../assets/images/mb_coastal_coconut_sour_1798036428554.webp';
+import elgonHoneyFizzImg from '../assets/images/mb_elgon_honey_fizz_1798039876961.webp';
+import guavaThymeSpritzImg from '../assets/images/mb_guava_thyme_spritz_1798036430916.webp';
+import hibiscusSourImg from '../assets/images/mb_hibiscus_sour_1798036350073.webp';
+import karenRosemarySourImg from '../assets/images/mb_karen_rosemary_sour_1798039877294.webp';
+import kerichoBergamotMartiniImg from '../assets/images/mb_kericho_bergamot_martini_1798039879052.webp';
+import kilimaniDawaImg from '../assets/images/mb_kilimani_dawa_1798036350848.webp';
+import kirinyagaEspressoImg from '../assets/images/mb_kirinyaga_espresso_1798036429800.webp';
+import kisumuGingerMuleImg from '../assets/images/mb_kisumu_ginger_mule_1798039879330.webp';
+import lamuPineappleMuleImg from '../assets/images/mb_lamu_pineapple_mule_1798036399722.webp';
+import lemongrassGimletImg from '../assets/images/mb_lemongrass_gimlet_1798036400638.webp';
+import mangoChilliSourImg from '../assets/images/mb_mango_chilli_sour_1798036352723.webp';
+import meruPlumBelliniImg from '../assets/images/mb_meru_plum_bellini_1798036402121.webp';
+import mombasaTamarindColadaImg from '../assets/images/mb_mombasa_tamarind_colada_1798039878461.webp';
+import naivashaPalomaImg from '../assets/images/mb_naivasha_paloma_1798036399200.webp';
+import nakuruBerrySpritzImg from '../assets/images/mb_nakuru_berry_spritz_1798039878926.webp';
+import passionSpritzImg from '../assets/images/mb_passion_spritz_1798036376236.webp';
+import riftValleyFizzImg from '../assets/images/mb_rift_valley_fizz_1798036377450.webp';
+import savannahMintImg from '../assets/images/mb_savannah_mint_1798036351564.webp';
+import smokedChaiOldFashionedImg from '../assets/images/mb_smoked_chai_old_fashioned_1798036403006.webp';
+import tamarindEspressoImg from '../assets/images/mb_tamarind_espresso_1798036376405.webp';
+import turmericCitrusTonicImg from '../assets/images/mb_turmeric_citrus_tonic_1798036430101.webp';
 import type { DrinkId, TeaDefinition } from './teas';
 
 export interface DrinkVisualTheme {
@@ -320,7 +320,7 @@ export const DRINK_VISUAL_THEMES: Record<DrinkId, DrinkVisualTheme> = {
     caption: '“Afternoon tea after it finally stopped pretending to like the neighbours.”',
   },
   'tsavo-smoked-mezcal': {
-    photoSrc: '/cocktails/tamarind-espresso.png',
+    photoSrc: '/cocktails/tamarind-espresso.webp',
     baseHex: '#dca98c',
     stageGradient:
       'radial-gradient(circle at 26% 18%, rgba(255, 240, 224, 0.34) 0%, transparent 56%), linear-gradient(to bottom, #d8a385 0%, #e1b296 100%)',
@@ -333,7 +333,7 @@ export const DRINK_VISUAL_THEMES: Record<DrinkId, DrinkVisualTheme> = {
     causticColor: 'rgba(224, 128, 42, 0.62)',
   },
   'nanyuki-spiced-rum-punch': {
-    photoSrc: '/cocktails/mango-chilli.png',
+    photoSrc: '/cocktails/mango-chilli.webp',
     baseHex: '#e6a99c',
     stageGradient:
       'radial-gradient(circle at 26% 18%, rgba(255, 238, 228, 0.34) 0%, transparent 56%), linear-gradient(to bottom, #e2a294 0%, #eab2a6 100%)',
@@ -346,7 +346,7 @@ export const DRINK_VISUAL_THEMES: Record<DrinkId, DrinkVisualTheme> = {
     causticColor: 'rgba(208, 92, 38, 0.58)',
   },
   'watamu-passion-ginger-cooler': {
-    photoSrc: '/cocktails/passion-spritz.png',
+    photoSrc: '/cocktails/passion-spritz.webp',
     baseHex: '#f2d89a',
     stageGradient:
       'radial-gradient(circle at 26% 18%, rgba(255, 248, 222, 0.36) 0%, transparent 56%), linear-gradient(to bottom, #efd391 0%, #f4dea6 100%)',
@@ -359,7 +359,7 @@ export const DRINK_VISUAL_THEMES: Record<DrinkId, DrinkVisualTheme> = {
     causticColor: 'rgba(235, 166, 36, 0.55)',
   },
   'limuru-cucumber-mint-tonic': {
-    photoSrc: '/cocktails/green-tea.png',
+    photoSrc: '/cocktails/green-tea.webp',
     baseHex: '#bdd8cc',
     stageGradient:
       'radial-gradient(circle at 26% 18%, rgba(242, 255, 248, 0.36) 0%, transparent 56%), linear-gradient(to bottom, #b7d4c7 0%, #c6dfd4 100%)',

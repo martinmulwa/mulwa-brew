@@ -3,7 +3,7 @@
  * Developed by MULWA (Kilimani, Nairobi, Kenya)
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { CocktailShowcase } from './components/CocktailShowcase';
 import { FlyingGlass, type ActiveFlight } from './components/FlyingGlass';
 import { type PageRoute } from './components/Footer';
@@ -37,12 +37,24 @@ import {
   getDrinkBySlug,
   type TeaDefinition,
 } from './lib/teas';
-import { CocktailDetailPage } from './pages/CocktailDetailPage';
-import { CocktailsPage } from './pages/CocktailsPage';
-import { StoryPage } from './pages/StoryPage';
-import { TabPage } from './pages/TabPage';
-import { VisitPage } from './pages/VisitPage';
-import { VoicesPage } from './pages/VoicesPage';
+const CocktailDetailPage = lazy(() =>
+  import('./pages/CocktailDetailPage').then((m) => ({ default: m.CocktailDetailPage }))
+);
+const CocktailsPage = lazy(() =>
+  import('./pages/CocktailsPage').then((m) => ({ default: m.CocktailsPage }))
+);
+const StoryPage = lazy(() =>
+  import('./pages/StoryPage').then((m) => ({ default: m.StoryPage }))
+);
+const TabPage = lazy(() =>
+  import('./pages/TabPage').then((m) => ({ default: m.TabPage }))
+);
+const VisitPage = lazy(() =>
+  import('./pages/VisitPage').then((m) => ({ default: m.VisitPage }))
+);
+const VoicesPage = lazy(() =>
+  import('./pages/VoicesPage').then((m) => ({ default: m.VoicesPage }))
+);
 
 const ROUTE_TITLES: Record<PageRoute, string> = {
   home: 'Mulwa Brews — Bar, Kilimani',
@@ -371,7 +383,7 @@ export default function App() {
           <FlyingGlass flights={flights} onLand={handleFlightLand} />
         </>
       ) : (
-        <>
+        <Suspense fallback={<main className="min-h-[100dvh] w-full" style={{ backgroundColor: '#fff6ea' }} />}>
           {route === 'cocktails' && (
             <CocktailsPage
               onAddDrink={incrementCartImmediate}
@@ -417,7 +429,7 @@ export default function App() {
               onNavigate={navigate}
             />
           )}
-        </>
+        </Suspense>
       )}
     </div>
   );

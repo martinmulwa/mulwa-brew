@@ -108,18 +108,26 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
   const wheelCooldownRef = useRef(0);
   const wheelResetTimerRef = useRef<number | null>(null);
 
-  // Preload adjacent comic panels around the active slide (wrapping infinitely at both ends).
+  // Preload adjacent slides in two staggered waves so initial hero LCP gets full bandwidth.
   useEffect(() => {
-    const offsets = [-3, -2, -1, 1, 2, 3];
-    for (const offset of offsets) {
-      const idx = (activeIndex + offset + count) % count;
-      const drink = drinks[idx];
-      if (!drink) continue;
-      const theme = getDrinkVisualTheme(drink);
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = theme.photoSrc;
-    }
+    const preload = (offsets: readonly number[]) => {
+      for (const offset of offsets) {
+        const idx = (activeIndex + offset + count) % count;
+        const drink = drinks[idx];
+        if (!drink) continue;
+        const theme = getDrinkVisualTheme(drink);
+        const img = new Image();
+        img.decoding = 'async';
+        img.fetchPriority = 'low';
+        img.src = theme.photoSrc;
+      }
+    };
+    const nearTimer = window.setTimeout(() => preload([-1, 1]), 160);
+    const farTimer = window.setTimeout(() => preload([-2, 2, -3, 3]), 550);
+    return () => {
+      window.clearTimeout(nearTimer);
+      window.clearTimeout(farTimer);
+    };
   }, [activeIndex, count, drinks]);
 
   // Trigger crisp outgoing card whenever the active drink changes.
@@ -506,6 +514,9 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
                   theme={currentTheme}
                   fallbackSrc={currentDrink.glass.src}
                   useFallback={Boolean(failedSrcs[currentDrink.id])}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   feathered
                   featherMask={PHOTO_FEATHER_MASK}
                   onError={() => markFailed(currentDrink.id)}

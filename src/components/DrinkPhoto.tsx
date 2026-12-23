@@ -16,6 +16,7 @@ interface DrinkPhotoProps {
   featherMask?: string;
   loading?: 'eager' | 'lazy';
   decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
   className?: string;
   onError?: () => void;
 }
@@ -29,6 +30,7 @@ export const DrinkPhoto: React.FC<DrinkPhotoProps> = ({
   featherMask,
   loading = 'eager',
   decoding = 'async',
+  fetchPriority,
   className = '',
   onError,
 }) => {
@@ -44,6 +46,7 @@ export const DrinkPhoto: React.FC<DrinkPhotoProps> = ({
         referrerPolicy="no-referrer"
         loading={loading}
         decoding={decoding}
+        fetchPriority={fetchPriority}
         onError={onError}
         className={`w-full h-full object-contain drop-shadow-2xl select-none pointer-events-none ${className}`}
       />
@@ -98,6 +101,7 @@ export const DrinkPhoto: React.FC<DrinkPhotoProps> = ({
           referrerPolicy="no-referrer"
           loading={loading}
           decoding={decoding}
+          fetchPriority={fetchPriority}
           onError={onError}
           className="relative z-10 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(43,13,7,0.18)]"
           style={{
@@ -119,6 +123,7 @@ export const DrinkPhoto: React.FC<DrinkPhotoProps> = ({
       referrerPolicy="no-referrer"
       loading={loading}
       decoding={decoding}
+      fetchPriority={fetchPriority}
       onError={onError}
       className={`w-full h-full object-cover select-none pointer-events-none ${className}`}
       style={{

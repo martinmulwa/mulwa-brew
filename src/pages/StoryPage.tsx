@@ -8,8 +8,8 @@ import { ArrowRight } from 'lucide-react';
 import { getDrinkVisualTheme } from '../lib/drinkPhotos';
 import { getCocktailPath } from '../lib/routes';
 import { ALL_DRINKS, TEAS } from '../lib/teas';
-import comicStoryBarSceneImg from '../assets/images/comic_story_bar_v2_1798040912908.jpg';
-import comicStoryBotanicalsImg from '../assets/images/comic_story_botanicals_v2_1798040912576.jpg';
+import comicStoryBarSceneImg from '../assets/images/comic_story_bar_v2_1798040912908.webp';
+import comicStoryBotanicalsImg from '../assets/images/comic_story_botanicals_v2_1798040912576.webp';
 import { DrinkPhoto } from '../components/DrinkPhoto';
 import { Footer, type PageRoute } from '../components/Footer';
 

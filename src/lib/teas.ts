@@ -108,7 +108,7 @@ export const TEAS: readonly TeaDefinition[] = [
     serveStyle: 'Hard shaken, double-strained neat',
     pairing: 'Citrus-marinated olives or spiced coastal prawns',
     glass: {
-      src: '/cocktails/hibiscus.png',
+      src: '/cocktails/hibiscus.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -143,7 +143,7 @@ export const TEAS: readonly TeaDefinition[] = [
     serveStyle: 'Built over crystal clear ice cubes',
     pairing: 'Whipped feta flatbread or grilled courgette skewers',
     glass: {
-      src: '/cocktails/blue-pea.png',
+      src: '/cocktails/blue-pea.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -178,7 +178,7 @@ export const TEAS: readonly TeaDefinition[] = [
     serveStyle: 'Muddled & stirred briskly over cracked ice',
     pairing: 'Charcoal-grilled chicken skewers or roasted cashews',
     glass: {
-      src: '/cocktails/ginger.png',
+      src: '/cocktails/ginger.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -213,7 +213,7 @@ export const TEAS: readonly TeaDefinition[] = [
     serveStyle: 'Swizzled tall over crushed crystal ice',
     pairing: 'Crispy plantain crisps with green chilli dip',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -256,7 +256,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Dry shaken, wet shaken & double-strained',
     pairing: 'Charred corn ribs or sea-salt guacamole',
     glass: {
-      src: '/cocktails/mango-chilli.png',
+      src: '/cocktails/mango-chilli.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -290,7 +290,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Gently lifted over large clear ice',
     pairing: 'Goat cheese tartlets or crispy calamari',
     glass: {
-      src: '/cocktails/passion-spritz.png',
+      src: '/cocktails/passion-spritz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -325,7 +325,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Stirred silky cold over a large clear cube',
     pairing: 'Dark chocolate sea-salt tart or smoked almonds',
     glass: {
-      src: '/cocktails/tamarind-espresso.png',
+      src: '/cocktails/tamarind-espresso.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -359,7 +359,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Built tall over crushed ice',
     pairing: 'Warm sesame flatbread or pistachio baklava',
     glass: {
-      src: '/cocktails/baobab-cooler.png',
+      src: '/cocktails/baobab-cooler.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -393,7 +393,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Lifted gently over clear sphere ice',
     pairing: 'Marinated artichokes or herb-roasted nuts',
     glass: {
-      src: '/cocktails/rift-valley-fizz.png',
+      src: '/cocktails/rift-valley-fizz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -427,7 +427,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Stirred over a giant hand-cut ice block',
     pairing: 'Aged manchego slices or rosemary olives',
     glass: {
-      src: '/cocktails/ginger.png',
+      src: '/cocktails/ginger.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -462,7 +462,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Built tall over clear carved ice',
     pairing: 'Ceviche tostadas or salted plantain chips',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -496,7 +496,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Swizzled cold over crushed ice',
     pairing: 'Grilled coconut prawns or spiced peanuts',
     glass: {
-      src: '/cocktails/ginger.png',
+      src: '/cocktails/ginger.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -530,7 +530,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Stirred ice-cold and poured neat',
     pairing: 'Herbed goat cheese crostini or green olives',
     glass: {
-      src: '/cocktails/hibiscus.png',
+      src: '/cocktails/hibiscus.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -564,7 +564,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Slow-stirred over a crystal ice cube',
     pairing: 'Smoked beef skewers or dark pecan brittle',
     glass: {
-      src: '/cocktails/tamarind-espresso.png',
+      src: '/cocktails/tamarind-espresso.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -597,7 +597,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Poured chilled straight into a tulip flute',
     pairing: 'Brie & fig flatbread or salted marcona almonds',
     glass: {
-      src: '/cocktails/blue-pea.png',
+      src: '/cocktails/blue-pea.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -631,7 +631,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Hard shaken and double-strained neat',
     pairing: 'Crispy calamari rings or chilli-lime cassava',
     glass: {
-      src: '/cocktails/hibiscus.png',
+      src: '/cocktails/hibiscus.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -665,7 +665,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Vigorously shaken & double-strained neat',
     pairing: 'Espresso chocolate ganache or tiramisu bite',
     glass: {
-      src: '/cocktails/tamarind-espresso.png',
+      src: '/cocktails/tamarind-espresso.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -699,7 +699,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Layered bright over clear Collins ice',
     pairing: 'Hummus with warm pita or roasted carrots',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -733,7 +733,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Gently stirred over crystal ice cubes',
     pairing: 'Fresh mango salsa or soft herbed cheese',
     glass: {
-      src: '/cocktails/rift-valley-fizz.png',
+      src: '/cocktails/rift-valley-fizz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -768,7 +768,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Built tall over stacked crystal ice cubes',
     pairing: 'Honey-glazed halloumi bites or toasted almonds',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -803,7 +803,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Dry shaken, wet shaken & double-strained neat',
     pairing: 'Caramelised pear tartlet or aged white cheddar',
     glass: {
-      src: '/cocktails/mango-chilli.png',
+      src: '/cocktails/mango-chilli.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -837,7 +837,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Swirled cold over large crystal ice cubes',
     pairing: 'Grilled Swahili chicken skewers or crispy cassava',
     glass: {
-      src: '/cocktails/passion-spritz.png',
+      src: '/cocktails/passion-spritz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -871,7 +871,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Lifted gently over sparkling clear ice',
     pairing: 'Whipped ricotta bruschetta or soft berry galette',
     glass: {
-      src: '/cocktails/rift-valley-fizz.png',
+      src: '/cocktails/rift-valley-fizz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -905,7 +905,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Built tall over crushed crystal ice',
     pairing: 'Crisp tilapia bites or chilli-lime peanuts',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
@@ -939,7 +939,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Stirred ice-cold and poured neat',
     pairing: 'Green olives or smoked salmon blinis',
     glass: {
-      src: '/cocktails/hibiscus.png',
+      src: '/cocktails/hibiscus.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -974,7 +974,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Stirred cold over a hand-cut clear ice block',
     pairing: 'Wood-fired nyama choma bites or smoked cashews',
     glass: {
-      src: '/cocktails/tamarind-espresso.png',
+      src: '/cocktails/tamarind-espresso.webp',
       aspect: 516 / 760,
       clipHeight: 482,
       offsetX: -24,
@@ -1009,7 +1009,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Hard shaken and double-strained neat',
     pairing: 'Spiced lamb samosas or dark orange chocolate',
     glass: {
-      src: '/cocktails/mango-chilli.png',
+      src: '/cocktails/mango-chilli.webp',
       aspect: 444 / 760,
       clipHeight: 580,
       offsetX: -32,
@@ -1043,7 +1043,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Built over sparkling clear ice cubes',
     pairing: 'Grilled pineapple salsa or salted plantain crisps',
     glass: {
-      src: '/cocktails/passion-spritz.png',
+      src: '/cocktails/passion-spritz.webp',
       aspect: 325 / 760,
       clipHeight: 640,
       offsetX: -36,
@@ -1077,7 +1077,7 @@ export const ALL_DRINKS: readonly TeaDefinition[] = [
     serveStyle: 'Swizzled cold over crushed crystal ice',
     pairing: 'Avocado crostini or citrus-marinated green olives',
     glass: {
-      src: '/cocktails/green-tea.png',
+      src: '/cocktails/green-tea.webp',
       aspect: 310 / 760,
       clipHeight: 655,
       offsetX: -92,
