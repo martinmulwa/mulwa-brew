@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#2b0d07" />
+  <!-- Nairobi citrus sun slice -->
+  <path
+    d="M36 22C36 14.82 41.82 9 49 9C52.1 9 54.9 10.1 57 12C57.6 15.1 57.5 18.8 57 22"
+    fill="#e04d1f"
+    fill-opacity="0.28"
+    stroke="#e04d1f"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <!-- Curly chameleon-tail straw -->
+  <path
+    d="M25.5 23L21.2 10.5C20 7 15 7.4 14.8 11.1C14.7 13.6 17.2 15 19 13.5"
+    stroke="#fff6ea"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Highball glass body -->
+  <path
+    d="M15 22.5H45L41.6 49.4C41.3 52 39.1 54 36.5 54H23.5C20.9 54 18.7 52 18.4 49.4L15 22.5Z"
+    fill="#fff6ea"
+    fill-opacity="0.14"
+    stroke="#fff6ea"
+    stroke-width="3.4"
+    stroke-linejoin="round"
+  />
+  <!-- Coral botanical liquid wave -->
+  <path
+    d="M18.1 34C22.8 31.2 27.6 36.9 32.3 34C36 31.7 39.1 32.4 42 34.1L40.3 48.2C40.1 49.8 38.8 51 37.2 51H22.8C21.2 51 19.9 49.8 19.7 48.2L18.1 34Z"
+    fill="#e04d1f"
+  />
+  <!-- Ice sparkle -->
+  <circle cx="25.5" cy="42" r="2.2" fill="#fff6ea" fill-opacity="0.88" />
+  <circle cx="34.2" cy="39.5" r="1.7" fill="#fff6ea" fill-opacity="0.88" />
+</svg>

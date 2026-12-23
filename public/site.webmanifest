@@ -1,0 +1,17 @@
+{
+  "name": "Mulwa Brews",
+  "short_name": "Mulwa Brews",
+  "description": "Botanical cocktail bar in Kilimani, Nairobi — signature pours, zero-proof coolers, order tab, and table reservations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7bd92",
+  "theme_color": "#2b0d07",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
