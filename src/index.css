@@ -428,7 +428,11 @@
 @keyframes mb-initial-settle {
   0% {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.97) rotate(-0.8deg);
+    transform: translate3d(0, 14px, 0) scale(0.97) rotate(-1.2deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.005) rotate(0.45deg);
   }
   100% {
     opacity: 1;
@@ -436,77 +440,196 @@
   }
 }
 
-@keyframes mb-shake-enter-next {
+/* Damped pendulum + subtle skew liquid slosh anchored at the glass base */
+@keyframes mb-slosh-enter-next {
   0% {
-    opacity: 0.75;
-    transform: translate3d(52px, 0, 0) rotate(2.4deg) scale(0.97);
+    opacity: 0.72;
+    transform: translate3d(64px, 2px, 0) rotate(3.8deg) skewX(-2.2deg) scale(0.965);
   }
-  58% {
+  34% {
     opacity: 1;
-    transform: translate3d(-6px, -2px, 0) rotate(-0.7deg) scale(1.008);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-}
-
-@keyframes mb-shake-enter-prev {
-  0% {
-    opacity: 0.75;
-    transform: translate3d(-52px, 0, 0) rotate(-2.4deg) scale(0.97);
-  }
-  58% {
-    opacity: 1;
-    transform: translate3d(6px, -2px, 0) rotate(0.7deg) scale(1.008);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-}
-
-@keyframes mb-shake-replay {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  28% {
-    transform: translate3d(-7px, -4px, 0) rotate(-1.8deg) scale(1.015);
+    transform: translate3d(-12px, -3px, 0) rotate(-2.4deg) skewX(1.6deg) scale(1.01);
   }
   62% {
-    transform: translate3d(6px, 2px, 0) rotate(1.2deg) scale(0.996);
+    opacity: 1;
+    transform: translate3d(5px, 0, 0) rotate(1.1deg) skewX(-0.7deg) scale(0.997);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-2px, 0, 0) rotate(-0.35deg) skewX(0.25deg) scale(1.002);
   }
   100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
+  }
+}
+
+@keyframes mb-slosh-enter-prev {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-64px, 2px, 0) rotate(-3.8deg) skewX(2.2deg) scale(0.965);
+  }
+  34% {
+    opacity: 1;
+    transform: translate3d(12px, -3px, 0) rotate(2.4deg) skewX(-1.6deg) scale(1.01);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(-5px, 0, 0) rotate(-1.1deg) skewX(0.7deg) scale(0.997);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(2px, 0, 0) rotate(0.35deg) skewX(-0.25deg) scale(1.002);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
+  }
+}
+
+@keyframes mb-slosh-replay {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
+  }
+  20% {
+    transform: translate3d(-9px, -5px, 0) rotate(-3.1deg) skewX(2deg) scale(1.018);
+  }
+  44% {
+    transform: translate3d(8px, -2px, 0) rotate(2.4deg) skewX(-1.5deg) scale(1.008);
+  }
+  66% {
+    transform: translate3d(-4px, 1px, 0) rotate(-1.1deg) skewX(0.65deg) scale(0.996);
+  }
+  84% {
+    transform: translate3d(2px, 0, 0) rotate(0.4deg) skewX(-0.2deg) scale(1.002);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
   }
 }
 
 @keyframes mb-slide-out-left {
   0% {
     opacity: 0.92;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-88px, 4px, 0) rotate(-3.5deg) scale(0.95);
+    transform: translate3d(-96px, 5px, 0) rotate(-4.2deg) skewX(2.4deg) scale(0.945);
   }
 }
 
 @keyframes mb-slide-out-right {
   0% {
     opacity: 0.92;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(88px, 4px, 0) rotate(3.5deg) scale(0.95);
+    transform: translate3d(96px, 5px, 0) rotate(4.2deg) skewX(-2.4deg) scale(0.945);
   }
 }
 
-@keyframes mb-dossier-enter {
+/* Subtle curved liquid meniscus wave ripple fading out cleanly after arrival */
+@keyframes mb-meniscus-next {
   0% {
-    opacity: 0.72;
-    transform: translate3d(0, 5px, 0);
+    opacity: 0;
+    transform: translate3d(10px, 0, 0) scaleX(0.92) rotate(-6deg);
+  }
+  20% {
+    opacity: 0.62;
+    transform: translate3d(-8px, -2px, 0) scaleX(1.04) rotate(5deg);
+  }
+  48% {
+    opacity: 0.42;
+    transform: translate3d(6px, 1px, 0) scaleX(0.98) rotate(-3deg);
+  }
+  76% {
+    opacity: 0.18;
+    transform: translate3d(-2px, 0, 0) scaleX(1.01) rotate(1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(1) rotate(0deg);
+  }
+}
+
+@keyframes mb-meniscus-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scaleX(0.92) rotate(6deg);
+  }
+  20% {
+    opacity: 0.62;
+    transform: translate3d(8px, -2px, 0) scaleX(1.04) rotate(-5deg);
+  }
+  48% {
+    opacity: 0.42;
+    transform: translate3d(-6px, 1px, 0) scaleX(0.98) rotate(3deg);
+  }
+  76% {
+    opacity: 0.18;
+    transform: translate3d(2px, 0, 0) scaleX(1.01) rotate(-1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(1) rotate(0deg);
+  }
+}
+
+/* Rising micro-bubbles during liquid settle */
+@keyframes mb-bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.55);
+  }
+  22% {
+    opacity: 0.7;
+    transform: translate3d(-4px, -2px, 0) scale(1);
+  }
+  58% {
+    opacity: 0.48;
+    transform: translate3d(4px, -24px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2px, -46px, 0) scale(0.4);
+  }
+}
+
+/* One-shot subtle diagonal gleam sweep across the glass on arrival */
+@keyframes mb-glass-gleam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  26% {
+    opacity: 0.34;
+  }
+  64% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes mb-dossier-enter-next {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(16px, 3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mb-dossier-enter-prev {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(-16px, 3px, 0);
   }
   100% {
     opacity: 1;
@@ -524,31 +647,51 @@
 }
 
 .mb-initial-settle {
-  animation: mb-initial-settle 340ms var(--bb-ease-out) both;
+  animation: mb-initial-settle 380ms var(--bb-ease-out) both;
 }
 
-.mb-shake-enter-next {
-  animation: mb-shake-enter-next 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.mb-slosh-enter-next {
+  animation: mb-slosh-enter-next 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.mb-shake-enter-prev {
-  animation: mb-shake-enter-prev 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.mb-slosh-enter-prev {
+  animation: mb-slosh-enter-prev 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.mb-shake-replay {
-  animation: mb-shake-replay 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.mb-slosh-replay {
+  animation: mb-slosh-replay 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .mb-slide-out-left {
-  animation: mb-slide-out-left 180ms cubic-bezier(0.4, 0, 0.85, 0.25) forwards;
+  animation: mb-slide-out-left 190ms cubic-bezier(0.4, 0, 0.85, 0.25) forwards;
 }
 
 .mb-slide-out-right {
-  animation: mb-slide-out-right 180ms cubic-bezier(0.4, 0, 0.85, 0.25) forwards;
+  animation: mb-slide-out-right 190ms cubic-bezier(0.4, 0, 0.85, 0.25) forwards;
 }
 
-.mb-dossier-enter {
-  animation: mb-dossier-enter 190ms var(--bb-ease-out) both;
+.mb-meniscus-next {
+  animation: mb-meniscus-next 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mb-meniscus-prev {
+  animation: mb-meniscus-prev 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mb-bubble-rise {
+  animation: mb-bubble-rise 580ms cubic-bezier(0.2, 0.8, 0.35, 1) forwards;
+}
+
+.mb-glass-gleam {
+  animation: mb-glass-gleam 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mb-dossier-enter-next {
+  animation: mb-dossier-enter-next 240ms var(--bb-ease-out) both;
+}
+
+.mb-dossier-enter-prev {
+  animation: mb-dossier-enter-prev 240ms var(--bb-ease-out) both;
 }
 
 .mb-fade-swap {
@@ -568,12 +711,17 @@
   .bb-badge-pop-first,
   .bb-badge-pop-repeat,
   .mb-initial-settle,
-  .mb-shake-enter-next,
-  .mb-shake-enter-prev,
-  .mb-shake-replay,
+  .mb-slosh-enter-next,
+  .mb-slosh-enter-prev,
+  .mb-slosh-replay,
   .mb-slide-out-left,
   .mb-slide-out-right,
-  .mb-dossier-enter {
+  .mb-meniscus-next,
+  .mb-meniscus-prev,
+  .mb-bubble-rise,
+  .mb-glass-gleam,
+  .mb-dossier-enter-next,
+  .mb-dossier-enter-prev {
     animation: none !important;
   }
 

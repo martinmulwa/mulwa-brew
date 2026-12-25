@@ -22,9 +22,17 @@ import type { TeaDefinition } from '../lib/teas';
 import { DrinkPhoto } from './DrinkPhoto';
 import { BasketIcon } from './Icons';
 
-/** Wide, ultra-soft radial-edge feather so photo borders dissolve seamlessly without clipping caustic tails */
+/** Ultra-subtle outer edge feather so 1-digit rounding dissolves invisibly without softening any glass rim, stem, or garnish */
 const PHOTO_FEATHER_MASK =
-  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.92) 16%, #000 22%, #000 84%, rgba(0,0,0,0.88) 91%, rgba(0,0,0,0.35) 97%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 6%, #000 14%, #000 89%, rgba(0,0,0,0.5) 96%, transparent 100%)';
+  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 3.5%, #000 8%, #000 92%, rgba(0,0,0,0.75) 96.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 3%, #000 7%, #000 93%, rgba(0,0,0,0.8) 97%, transparent 100%)';
+
+const SLOSH_BUBBLES: readonly { left: string; top: string; size: number; delayMs: number }[] = [
+  { left: '43%', top: '53%', size: 5, delayMs: 20 },
+  { left: '51%', top: '56%', size: 4, delayMs: 85 },
+  { left: '56%', top: '51%', size: 6, delayMs: 50 },
+  { left: '46%', top: '49%', size: 3.5, delayMs: 130 },
+  { left: '54%', top: '47%', size: 4.5, delayMs: 105 },
+];
 
 interface CocktailShowcaseProps {
   drinks: readonly TeaDefinition[];
@@ -151,7 +159,7 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
     outgoingTimerRef.current = window.setTimeout(() => {
       setOutgoing(null);
       outgoingTimerRef.current = null;
-    }, 190);
+    }, 200);
 
     return () => {
       if (outgoingTimerRef.current !== null) {
@@ -299,12 +307,14 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
     : shakeMode === 'initial'
       ? 'mb-initial-settle'
       : shakeMode === 'replay'
-        ? 'mb-shake-replay'
+        ? 'mb-slosh-replay'
         : direction === 'next'
-          ? 'mb-shake-enter-next'
-          : 'mb-shake-enter-prev';
+          ? 'mb-slosh-enter-next'
+          : 'mb-slosh-enter-prev';
 
+  const showLiquidFx = !reducedMotion && shakeMode !== 'initial' && !isDragging;
   const activeAnimKey = `${currentDrink.id}-${transitionSeq}-${replaySeq}`;
+  const dragSkewDeg = Math.max(-2.2, Math.min(2.2, -drag.rotateDeg * 0.42));
 
   const panelBoxStyle: React.CSSProperties = {
     width: `${metrics.panelWidthPx}px`,
@@ -340,7 +350,6 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
       className="relative w-full h-[100dvh] overflow-hidden select-none transition-colors duration-200"
       style={{
         backgroundColor: currentTheme.baseHex,
-        backgroundImage: currentTheme.stageGradient,
       }}
       data-active-drink={currentDrink.id}
       data-layout-mode={metrics.mode}
@@ -353,7 +362,6 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             backgroundColor: peekTheme.baseHex,
-            backgroundImage: peekTheme.stageGradient,
             opacity: Math.min(0.95, drag.progress * 0.95),
             transition: isDragging ? 'none' : 'opacity 200ms ease-out',
           }}
@@ -421,7 +429,7 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
             onClick={handlePhotoClick}
             role="button"
             tabIndex={0}
-            aria-label={`${currentDrink.name}. Swipe left or right forever to switch drinks, or click to shake.`}
+            aria-label={`${currentDrink.name}. Swipe left or right forever to switch drinks, or click to swirl.`}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -457,7 +465,7 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
               </div>
             )}
 
-            {/* Peeking Infinite Neighbor Drink (bridges drink 29 <-> drink 1 continuously while dragging) */}
+            {/* Peeking Infinite Neighbor Drink (bridges drink 39 <-> drink 1 continuously while dragging) */}
             {peekDrink && peekTheme && drag.progress > 0.01 && (
               <div
                 aria-hidden="true"
@@ -491,23 +499,24 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
             <div
               className="relative flex items-center justify-center w-full h-full"
               style={{
-                transform: `translate3d(${drag.offsetX}px, 0, 0) rotate(${drag.rotateDeg}deg) scale(${
+                transform: `translate3d(${drag.offsetX}px, 0, 0) rotate(${drag.rotateDeg}deg) skewX(${dragSkewDeg}deg) scale(${
                   1 - drag.progress * 0.04
                 })`,
+                transformOrigin: '50% 88%',
                 opacity: 1 - drag.progress * 0.2,
                 transition: isDragging
                   ? 'none'
-                  : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease',
+                  : 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease',
               }}
             >
-              {/* Active Drink Photo */}
+              {/* Active Drink Photo with Liquid-Slosh Pivot */}
               <div
                 key={activeAnimKey}
                 data-testid="active-drink-motion"
                 className={`relative shrink-0 overflow-hidden will-change-transform ${activeAnimClass}`}
                 style={{
                   ...panelBoxStyle,
-                  transformOrigin: '50% 80%',
+                  transformOrigin: '50% 88%',
                 }}
               >
                 <DrinkPhoto
@@ -521,6 +530,67 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
                   featherMask={PHOTO_FEATHER_MASK}
                   onError={() => markFailed(currentDrink.id)}
                 />
+
+                {/* Transient liquid meniscus ripple, rising micro-bubbles & diagonal gleam on switch/tap */}
+                {showLiquidFx && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 overflow-hidden"
+                    style={{
+                      maskImage: PHOTO_FEATHER_MASK,
+                      WebkitMaskImage: PHOTO_FEATHER_MASK,
+                      maskComposite: 'intersect',
+                      WebkitMaskComposite: 'source-in',
+                    }}
+                  >
+                    <svg
+                      viewBox="0 0 120 26"
+                      className={`absolute left-[31%] top-[44%] w-[38%] h-auto ${
+                        direction === 'next' ? 'mb-meniscus-next' : 'mb-meniscus-prev'
+                      }`}
+                      fill="none"
+                    >
+                      <path
+                        d="M6 15 C 28 5, 50 22, 74 11 C 92 3, 106 16, 114 13"
+                        stroke="rgba(255, 250, 240, 0.72)"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M14 20 C 38 11, 58 24, 84 16 C 98 11, 106 18, 112 17"
+                        stroke="rgba(255, 250, 240, 0.36)"
+                        strokeWidth="1.1"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+
+                    {SLOSH_BUBBLES.map((bubble, i) => (
+                      <span
+                        key={i}
+                        className="mb-bubble-rise absolute rounded-full"
+                        style={{
+                          left: bubble.left,
+                          top: bubble.top,
+                          width: `${bubble.size}px`,
+                          height: `${bubble.size}px`,
+                          background: 'rgba(255, 251, 242, 0.78)',
+                          border: '0.5px solid rgba(255, 255, 255, 0.9)',
+                          animationDelay: `${bubble.delayMs}ms`,
+                          opacity: 0,
+                        }}
+                      />
+                    ))}
+
+                    <span
+                      className="mb-glass-gleam absolute inset-y-[18%] left-[12%] w-[26%]"
+                      style={{
+                        background:
+                          'linear-gradient(to right, rgba(255,252,245,0) 0%, rgba(255,252,245,0.42) 50%, rgba(255,252,245,0) 100%)',
+                        opacity: 0,
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -554,7 +624,16 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
             paddingTop: isStacked ? '12px' : 0,
           }}
         >
-          <div key={`dossier-${currentDrink.id}`} className={reducedMotion ? '' : 'mb-dossier-enter'}>
+          <div
+            key={`dossier-${currentDrink.id}`}
+            className={
+              reducedMotion
+                ? ''
+                : direction === 'next'
+                  ? 'mb-dossier-enter-next'
+                  : 'mb-dossier-enter-prev'
+            }
+          >
             <div className="flex items-center justify-between gap-2 text-[11px] font-medium tracking-[0.04em] text-[#2b0d07]/68">
               <div className="flex items-center gap-1.5 truncate">
                 <span>{currentDrink.strength}</span>
@@ -593,19 +672,6 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
               }`}
             >
               {currentDrink.cardSub}
-            </p>
-
-            <p
-              data-testid="drink-photo-caption"
-              className={`font-caption text-[#2b0d07]/85 mb-0 [text-wrap:pretty] ${
-                isStacked
-                  ? 'text-[13px] leading-snug mt-1.5 line-clamp-2'
-                  : metrics.isCompactLandscape
-                    ? 'text-[12.5px] leading-snug mt-1.5 line-clamp-2'
-                    : 'text-[16px] leading-[1.35] mt-3.5 pt-3.5 border-t border-[#2b0d07]/16'
-              }`}
-            >
-              {currentTheme.caption}
             </p>
 
             <div className={`flex items-center gap-2.5 ${isStacked || metrics.isCompactLandscape ? 'mt-3' : 'mt-5'}`}>

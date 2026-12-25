@@ -8,8 +8,8 @@ import { ArrowRight } from 'lucide-react';
 import { getDrinkVisualTheme } from '../lib/drinkPhotos';
 import { getCocktailPath } from '../lib/routes';
 import { ALL_DRINKS, TEAS } from '../lib/teas';
-import comicStoryBarSceneImg from '../assets/images/comic_story_bar_v2_1798040912908.webp';
-import comicStoryBotanicalsImg from '../assets/images/comic_story_botanicals_v2_1798040912576.webp';
+import comicStoryBarSceneImg from '../assets/images/andy_capp_patio_v1_1798185491795.webp';
+import comicStoryBotanicalsImg from '../assets/images/andy_capp_prep_v1_1798185491377.webp';
 import { DrinkPhoto } from '../components/DrinkPhoto';
 import { Footer, type PageRoute } from '../components/Footer';
 
@@ -57,10 +57,10 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
         </div>
       </div>
       <div className="lg:col-span-6">
-        <div className="w-full aspect-[4/3] bg-[#f7f4eb] shadow-[6px_7px_0_rgba(34,22,17,0.12)] overflow-hidden">
+        <div className="w-full aspect-[4/3] bg-[#f7f2e3] border border-[#2b0d07]/14 overflow-hidden">
           <img
             src={comicStoryBarSceneImg}
-            alt="New Yorker-style hand-drawn editorial cartoon of a smug chameleon wearing round spectacles on a coral hibiscus cocktail rim, side-eyeing a patron hunched over a laptop while a wry Kenyan bartender watches, captioned: He says he only blends in around people who won't stop checking work email."
+            alt="Andy Capp-style vintage newspaper comic panel set on a sunny Kilimani garden patio with traffic peeking over the hedge. A woman in sunglasses holding a coupe points at a tiny potted mint plant and asks: Grown hours away from here? A bartender holding a brass watering can gestures toward the traffic and replies: From Limuru, in traffic, yes."
             className="w-full h-full object-contain block"
           />
         </div>
@@ -103,10 +103,10 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
     {/* Botanical fine-art study + calm craft notes */}
     <section className="max-w-7xl w-full mx-auto px-5 sm:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div className="lg:col-span-5">
-        <div className="w-full aspect-[4/3] bg-[#f7f4eb] shadow-[6px_7px_0_rgba(34,22,17,0.12)] overflow-hidden">
+        <div className="w-full aspect-[4/3] bg-[#f7f2e3] border border-[#2b0d07]/14 overflow-hidden">
           <img
             src={comicStoryBotanicalsImg}
-            alt="New Yorker-style hand-drawn editorial cartoon of an overly serious Kenyan bartender examining a single mint leaf with a jeweler's loupe while two amused adult patrons eye the giant gin bottle behind him, captioned: Relax — the gin is still doing 90% of the emotional heavy lifting."
+            alt="Andy Capp-style vintage newspaper comic panel set in a sunlit botanical prep kitchen filled with crates of mangoes, limes, ginger, and hanging herbs. A proud mixologist beside a coiled glass clarifier dripping one clear drop says: Six hours. Clarified crystal clear. A skeptical Kenyan farmer in a sunhat and rubber boots replies: My tap does that free."
             className="w-full h-full object-contain block"
           />
         </div>
@@ -155,19 +155,19 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
                 onSelectDrink(tea.slug);
               }}
               className="group flex flex-col text-center no-underline border-r last:border-r-0 border-[#2b0d07]/15 overflow-hidden"
-              style={{ backgroundColor: theme.baseHex, color: '#2b0d07' }}
+              style={{
+                backgroundColor: theme.baseHex,
+                color: '#2b0d07',
+              }}
             >
               <div className="w-full aspect-[4/5] overflow-hidden p-0">
                 <div className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.04]">
                   <DrinkPhoto theme={theme} fallbackSrc={tea.glass.src} loading="lazy" />
                 </div>
               </div>
-              <div className="px-4 py-4 flex flex-col gap-1.5 flex-1">
+              <div className="px-4 py-4 flex flex-col justify-center flex-1">
                 <span className="font-display font-bold text-base tracking-tight">
                   {tea.name}
-                </span>
-                <span className="font-caption text-[13.5px] leading-snug text-[#2b0d07]/78">
-                  {theme.caption}
                 </span>
               </div>
             </a>

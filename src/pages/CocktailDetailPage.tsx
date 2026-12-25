@@ -73,20 +73,16 @@ export const CocktailDetailPage: React.FC<CocktailDetailPageProps> = ({
         </a>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Sculptural studio photograph with editorial caption */}
+          {/* Sculptural studio photograph */}
           <figure className="lg:col-span-6 m-0">
             <div
               className="aspect-[4/5] overflow-hidden p-0"
               style={{
                 backgroundColor: heroTheme.baseHex,
-                backgroundImage: heroTheme.isCutout ? heroTheme.stageGradient : undefined,
               }}
             >
               <DrinkPhoto theme={heroTheme} fallbackSrc={drink.glass.src} />
             </div>
-            <figcaption className="font-caption text-base sm:text-[17px] leading-snug text-[#2b0d07]/82 pt-3 pb-1 text-center">
-              {heroTheme.caption}
-            </figcaption>
           </figure>
 
           {/* Complete drink profile */}
@@ -206,27 +202,21 @@ export const CocktailDetailPage: React.FC<CocktailDetailPageProps> = ({
                   className="group block no-underline"
                   style={{ color: '#2b0d07' }}
                 >
-                  <figure className="m-0">
-                    <div
-                      className="aspect-[4/5] overflow-hidden p-0"
-                      style={{
-                        backgroundColor: itemTheme.baseHex,
-                        backgroundImage: itemTheme.isCutout ? itemTheme.stageGradient : undefined,
-                      }}
-                    >
-                      <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                        <DrinkPhoto
-                          theme={itemTheme}
-                          fallbackSrc={item.glass.src}
-                          loading="lazy"
-                        />
-                      </div>
+                  <div
+                    className="aspect-[4/5] overflow-hidden p-0"
+                    style={{
+                      backgroundColor: itemTheme.baseHex,
+                    }}
+                  >
+                    <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                      <DrinkPhoto
+                        theme={itemTheme}
+                        fallbackSrc={item.glass.src}
+                        loading="lazy"
+                      />
                     </div>
-                    <figcaption className="font-caption text-[14px] leading-snug text-[#2b0d07]/78 pt-2.5">
-                      {itemTheme.caption}
-                    </figcaption>
-                  </figure>
-                  <div className="pt-2.5 flex items-baseline justify-between gap-3">
+                  </div>
+                  <div className="pt-3 flex items-baseline justify-between gap-3">
                     <span className="font-display font-bold text-lg tracking-tight group-hover:text-[#e04d1f] transition-colors">
                       {item.name}
                     </span>

@@ -21,15 +21,15 @@ test('wrapIndex handles negative, overflow, and normal values', () => {
 });
 
 test('stepIndex advances and rewinds with wraparound', () => {
-  assert.equal(stepIndex(28, 1, 29), 0);
-  assert.equal(stepIndex(0, -1, 29), 28);
-  assert.equal(stepIndex(1, 1, 29), 2);
+  assert.equal(stepIndex(38, 1, 39), 0);
+  assert.equal(stepIndex(0, -1, 39), 38);
+  assert.equal(stepIndex(1, 1, 39), 2);
 });
 
 test('getAdjacentIndices wraps cleanly at both ends for infinite looping', () => {
-  assert.deepEqual(getAdjacentIndices(0, 29), { prevIndex: 28, nextIndex: 1 });
-  assert.deepEqual(getAdjacentIndices(28, 29), { prevIndex: 27, nextIndex: 0 });
-  assert.deepEqual(getAdjacentIndices(5, 29), { prevIndex: 4, nextIndex: 6 });
+  assert.deepEqual(getAdjacentIndices(0, 39), { prevIndex: 38, nextIndex: 1 });
+  assert.deepEqual(getAdjacentIndices(38, 39), { prevIndex: 37, nextIndex: 0 });
+  assert.deepEqual(getAdjacentIndices(5, 39), { prevIndex: 4, nextIndex: 6 });
   assert.deepEqual(getAdjacentIndices(0, 1), { prevIndex: 0, nextIndex: 0 });
 });
 

@@ -232,7 +232,7 @@ export function evaluateSwipeCommit(
 }
 
 /**
- * Formats a zero-padded 1-based slide counter (e.g. "01", "29").
+ * Formats a zero-padded 1-based slide counter (e.g. "01", "39").
  */
 export function formatSlideNumber(index: number, count: number): string {
   const safeCount = Math.max(1, count);

@@ -66,8 +66,8 @@ const ROUTE_TITLES: Record<PageRoute, string> = {
 };
 
 const ROUTE_DESCRIPTIONS: Record<PageRoute, string> = {
-  home: 'Swipe infinitely through twenty-nine Mulwa Brews botanical cocktails and zero-proof pours with studio photography and fast responsive controls. Build your tab in Kilimani.',
-  cocktails: 'Browse twenty-nine botanical cocktails and zero-proof coolers at Mulwa Brews in Kilimani, Nairobi. Filter by style and build your tab.',
+  home: 'Swipe infinitely through thirty-nine Mulwa Brews botanical cocktails and zero-proof pours with studio photography and fast responsive controls. Build your tab in Kilimani.',
+  cocktails: 'Browse thirty-nine botanical cocktails and zero-proof coolers at Mulwa Brews in Kilimani, Nairobi. Filter by style and build your tab.',
   story: 'Learn the craft, Kenyan botanical sourcing, and bar philosophy behind Mulwa Brews on Argwings Kodhek Road, Kilimani — told with hand-drawn newspaper comic panels.',
   voices: 'Read what Nairobi regulars say about Mulwa Brews cocktails, zero-proof pours, and patio nights in Kilimani.',
   visit: 'Find Mulwa Brews on Argwings Kodhek Road, Kilimani, Nairobi. Check opening hours, contact details, and reserve a table.',

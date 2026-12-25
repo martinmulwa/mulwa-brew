@@ -2,26 +2,26 @@
 
 Web app for **Mulwa Brews**, a botanical cocktail bar on Argwings Kodhek Road in Kilimani, Nairobi.
 
-Features an infinitely swipeable cocktail showcase with studio photography and dry italic serif captions, a 29-drink menu (8 Signature, 8 Spirit-Forward, 7 Refreshing, 6 Zero-Proof), editorial comic panels on the Story page, a local order tab with receipts, and a table reservation form.
+Features an infinitely swipeable cocktail showcase with studio photography and damped liquid-slosh transitions, a 39-drink menu (10 Signature, 10 Spirit-Forward, 10 Refreshing, 9 Zero-Proof), vintage *Andy Capp*-style comic panels on the Story page, a local order tab with receipts, and a table reservation form.
 
-![Mulwa Brews cocktail showcase showing the Mango Chilli Sour with seamless swipe arrows and editorial caption](public/assets/aistudio/image_9e13d3c2.png)
+![Mulwa Brews cocktail showcase showing the Mango Chilli Sour with seamless swipe arrows](public/assets/aistudio/image_9e13d3c2.png)
 
 ## Features
 
 - **Bar showcase (`/`)**
-  - Seamless infinite carousel across all 29 drinks with live adjacent-slide peeking and backdrop cross-fade.
+  - Seamless infinite carousel across all 39 drinks with live adjacent-slide peeking and backdrop cross-fade.
   - Touch drag, trackpad/shift-wheel swipe, keyboard arrows (`←` / `→`), and zero-overlap ≥44px ink-blended arrow buttons from `320px` phones through widescreen displays.
-  - 25 medium-format studio photos plus 4 studio-lit glass cutouts on slate-and-brass coasters, paired with witty `Newsreader` italic captions.
+  - 39 dark-field studio photographs blended seamlessly on flat solid matte backdrops with softly balanced glass outlines and liquid-slosh transitions.
   - Quick `Add to tab` action with parabolic flying-glass animation and reduced-motion support.
-- **Cocktails menu (`/cocktails`)** — Searchable, category-filtered grid (`All`, `Signature`, `Spirit-Forward`, `Refreshing`, `Zero-Proof`) showing studio photography, captions, prices, and direct tab actions.
+- **Cocktails menu (`/cocktails`)** — Searchable, category-filtered grid (`All`, `Signature`, `Spirit-Forward`, `Refreshing`, `Zero-Proof`) showing studio photography, prices, and direct tab actions.
 - **Drink detail (`/cocktails/:slug`)** — Glassware, strength/base, ingredients, garnish, origin, serve style, pairing note, quantity picker, and related pours.
-- **Our Story (`/story`)** — Two hand-drawn *New Yorker*-style editorial cartoons with adult bar humor, sourcing notes, bar stats, and house signature cards.
+- **Our Story (`/story`)** — Two vintage newsprint-washed *Andy Capp*-style newspaper comic panels with adult pub humor, sourcing notes, bar stats, and house signature cards.
 - **Guest Voices (`/voices`)** — Regular reviews linked directly to featured drinks.
 - **Visit & Reserve (`/visit`)** — Address, hours, phone/email, social links, accepted payment badges (`M-Pesa`, `Visa`, `Mastercard`), and a validated booking form storing confirmation codes (`KL-XXX`) locally.
 - **My Tab (`/tab`)** — Persistent cart with quantity controls, subtotals, payment selection (`M-Pesa`, `Card`, `Cash`), receipts, and recent order history.
 - **Routing & SEO** — Clean History API URLs with legacy alias support (`/drinks`, `/menu`, `/about`, `/reviews`, `/book`, `/contact`, `/cart`) and `#/...` hash upgrade, custom SVG favicon, web manifest, per-route titles/descriptions, OpenGraph/Twitter cards, and `BarOrPub` JSON-LD.
 
-## Drink Catalog (29 Pours)
+## Drink Catalog (39 Pours)
 
 | Drink | Slug | Category | Glassware | Price |
 | --- | --- | --- | --- | --- |
@@ -54,23 +54,33 @@ Features an infinitely swipeable cocktail showcase with studio photography and d
 | Nanyuki Spiced Punch | `nanyuki-spiced-rum-punch` | Spirit-Forward | Crystal Coupe | KSh 1,040 |
 | Watamu Passion Cooler | `watamu-passion-ginger-cooler` | Zero-Proof | Balloon Glass | KSh 660 |
 | Limuru Cucumber Tonic | `limuru-cucumber-mint-tonic` | Zero-Proof | Fluted Collins | KSh 630 |
+| Nyeri Honey Bellini | `nyeri-honey-bellini` | Signature | Tulip Flute | KSh 980 |
+| Malindi Mango Highball | `malindi-mango-highball` | Signature | Fluted Collins | KSh 940 |
+| Samburu Spiced Sour | `samburu-spiced-sour` | Spirit-Forward | Crystal Coupe | KSh 1,090 |
+| Eldoret Espresso Negroni | `eldoret-espresso-negroni` | Spirit-Forward | Cut Rocks | KSh 1,100 |
+| Diani Lychee Spritz | `diani-lychee-spritz` | Refreshing | Balloon Glass | KSh 970 |
+| Aberdare Elderflower Fizz | `aberdare-elderflower-fizz` | Refreshing | Balloon Glass | KSh 950 |
+| Narok Blood Orange Mule | `narok-blood-orange-mule` | Refreshing | Brass Highball | KSh 960 |
+| Kakamega Hibiscus Tonic | `kakamega-hibiscus-tonic` | Zero-Proof | Fluted Collins | KSh 660 |
+| Kitale Peach Verbena | `kitale-peach-verbena` | Zero-Proof | Balloon Glass | KSh 650 |
+| Laikipia Rosemary Cooler | `laikipia-rosemary-cooler` | Zero-Proof | Cut Rocks | KSh 680 |
 
 ## Project Structure
 
 ```text
 ├── public/
 │   ├── assets/aistudio/image_9e13d3c2.png # Showcase screenshot used in this README
-│   ├── cocktails/              # Studio glass cutouts (used by 4 drinks & fallbacks)
+│   ├── cocktails/              # Studio glass cutouts (used as fallback assets)
 │   ├── body-mask.png           # Mask asset for archived WebGL stage
 │   ├── favicon.svg             # Vector favicon and touch icon
 │   ├── first-frame.webp        # OpenGraph / Twitter preview image
 │   └── site.webmanifest        # Web app manifest
 ├── src/
-│   ├── assets/images/          # 25 studio drink photos + 2 Story comic panels
+│   ├── assets/images/          # 39 studio drink photos + 2 Story comic panels
 │   ├── components/
 │   │   ├── BrandIcons.tsx      # Social and payment badges
 │   │   ├── CocktailShowcase.tsx # Infinite swipeable home stage
-│   │   ├── DrinkPhoto.tsx      # Studio photo & coaster-cutout renderer
+│   │   ├── DrinkPhoto.tsx      # Studio photo & fallback renderer
 │   │   ├── FlyingGlass.tsx     # Add-to-tab parabolic glass animation
 │   │   ├── Footer.tsx          # Shared footer & PageRoute type
 │   │   ├── Icons.tsx           # Brand mark and UI icons
@@ -81,12 +91,12 @@ Features an infinitely swipeable cocktail showcase with studio photography and d
 │   ├── lib/
 │   │   ├── carousel.ts         # Wraparound, swipe velocity & responsive arrow geometry
 │   │   ├── cart.ts             # Tab state, totals, receipts & localStorage helpers
-│   │   ├── drinkPhotos.ts      # Photo map, stage gradients, cutout styling & captions
+│   │   ├── drinkPhotos.ts      # Photo map, flat backdrop colors & alt text
 │   │   ├── frames.ts           # Frame calibration constants (covered by math.test.ts)
 │   │   ├── math.ts             # Layout, interpolation, color & price helpers
 │   │   ├── reservations.ts     # Booking validation & localStorage helpers
 │   │   ├── routes.ts           # Clean path & legacy hash routing helpers
-│   │   ├── teas.ts             # 29-drink catalog, bar metadata & filter helpers
+│   │   ├── teas.ts             # 39-drink catalog, bar metadata & filter helpers
 │   │   └── *.test.ts           # Unit tests (carousel, cart, drinks, math)
 │   ├── pages/
 │   │   ├── CocktailDetailPage.tsx

@@ -10,24 +10,27 @@ import { createReservationRecord, validateReservation } from './reservations.ts'
 import { ALL_DRINKS, TEAS, filterDrinks } from './teas.ts';
 
 describe('cocktail catalog & filtering', () => {
-  it('contains 29 unique cocktails with 4 house signatures', () => {
-    assert.equal(ALL_DRINKS.length, 29);
+  it('contains 39 unique cocktails with 4 house signatures', () => {
+    assert.equal(ALL_DRINKS.length, 39);
     assert.equal(TEAS.length, 4);
     const ids = new Set(ALL_DRINKS.map((d) => d.id));
-    assert.equal(ids.size, 29);
+    assert.equal(ids.size, 39);
     const slugs = new Set(ALL_DRINKS.map((d) => d.slug));
-    assert.equal(slugs.size, 29);
+    assert.equal(slugs.size, 39);
   });
 
   it('filters cocktails by category and search query', () => {
-    assert.equal(filterDrinks(ALL_DRINKS, 'All', '').length, 29);
+    assert.equal(filterDrinks(ALL_DRINKS, 'All', '').length, 39);
     const zeroProof = filterDrinks(ALL_DRINKS, 'Zero-Proof', '');
-    assert.equal(zeroProof.length, 6);
+    assert.equal(zeroProof.length, 9);
     assert.ok(zeroProof.every((d) => d.category === 'Zero-Proof'));
 
     const mango = filterDrinks(ALL_DRINKS, 'All', 'mango');
-    assert.equal(mango.length, 1);
-    assert.equal(mango[0].id, 'mango-chilli');
+    assert.equal(mango.length, 2);
+    assert.deepEqual(
+      mango.map((d) => d.id),
+      ['mango-chilli', 'malindi-mango-highball']
+    );
 
     const cardamom = filterDrinks(ALL_DRINKS, 'Spirit-Forward', 'cardamom');
     assert.equal(cardamom.length, 1);

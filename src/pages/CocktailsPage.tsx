@@ -138,35 +138,29 @@ export const CocktailsPage: React.FC<CocktailsPageProps> = ({
               const theme = getDrinkVisualTheme(drink);
               return (
                 <article key={drink.id} className="group flex flex-col h-full">
-                  <figure className="m-0 flex flex-col">
-                    <a
-                      href={href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectDrink(drink.slug);
-                      }}
-                      className="aspect-[4/5] overflow-hidden p-0 block no-underline"
-                      style={{
-                        backgroundColor: theme.baseHex,
-                        backgroundImage: theme.isCutout ? theme.stageGradient : undefined,
-                      }}
-                      aria-label={`View ${drink.name} details`}
-                    >
-                      <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                        <DrinkPhoto
-                          theme={theme}
-                          fallbackSrc={drink.glass.src}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    </a>
-                    <figcaption className="font-caption text-[14.5px] leading-snug text-[#2b0d07]/82 pt-2.5 pb-2 border-b border-[#2b0d07]/12 min-h-[2.8rem]">
-                      {theme.caption}
-                    </figcaption>
-                  </figure>
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectDrink(drink.slug);
+                    }}
+                    className="aspect-[4/5] overflow-hidden p-0 block no-underline"
+                    style={{
+                      backgroundColor: theme.baseHex,
+                    }}
+                    aria-label={`View ${drink.name} details`}
+                  >
+                    <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                      <DrinkPhoto
+                        theme={theme}
+                        fallbackSrc={drink.glass.src}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </a>
 
-                  <div className="pt-3 flex flex-col gap-3 flex-1">
+                  <div className="pt-3.5 flex flex-col gap-3 flex-1">
                     <a
                       href={href}
                       onClick={(e) => {
