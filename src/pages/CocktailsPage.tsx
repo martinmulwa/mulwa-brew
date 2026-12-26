@@ -137,7 +137,7 @@ export const CocktailsPage: React.FC<CocktailsPageProps> = ({
               const href = getCocktailPath(drink.slug);
               const theme = getDrinkVisualTheme(drink);
               return (
-                <article key={drink.id} className="group flex flex-col h-full">
+                <article key={drink.id} className="group flex flex-col h-full mb-cv-card">
                   <a
                     href={href}
                     onClick={(e) => {

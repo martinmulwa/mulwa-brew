@@ -12,10 +12,11 @@ Features an infinitely swipeable cocktail showcase with studio photography and d
   - Seamless infinite carousel across all 39 drinks with live adjacent-slide peeking and backdrop cross-fade.
   - Touch drag, trackpad/shift-wheel swipe, keyboard arrows (`←` / `→`), and zero-overlap ≥44px ink-blended arrow buttons from `320px` phones through widescreen displays.
   - 39 dark-field studio photographs blended seamlessly on flat solid matte backdrops with softly balanced glass outlines and liquid-slosh transitions.
+  - Clickable drink names open the drink's detail page with context-aware `Back to bar` navigation returning to the same pour.
   - Quick `Add to tab` action with parabolic flying-glass animation and reduced-motion support.
 - **Cocktails menu (`/cocktails`)** — Searchable, category-filtered grid (`All`, `Signature`, `Spirit-Forward`, `Refreshing`, `Zero-Proof`) showing studio photography, prices, and direct tab actions.
-- **Drink detail (`/cocktails/:slug`)** — Glassware, strength/base, ingredients, garnish, origin, serve style, pairing note, quantity picker, and related pours.
-- **Our Story (`/story`)** — Two vintage newsprint-washed *Andy Capp*-style newspaper comic panels with adult pub humor, sourcing notes, bar stats, and house signature cards.
+- **Drink detail (`/cocktails/:slug`)** — Glassware, strength/base, ingredients, garnish, origin, serve style, pairing note, quantity picker, smart back navigation, and related pours.
+- **Our Story (`/story`)** — Fast WebP bar interior photograph, a rotating pool of 6 Kenyan-character vintage newspaper comic panels picked randomly on each reload, sourcing notes, bar stats, and house signature cards.
 - **Guest Voices (`/voices`)** — Regular reviews linked directly to featured drinks.
 - **Visit & Reserve (`/visit`)** — Address, hours, phone/email, social links, accepted payment badges (`M-Pesa`, `Visa`, `Mastercard`), and a validated booking form storing confirmation codes (`KL-XXX`) locally.
 - **My Tab (`/tab`)** — Persistent cart with quantity controls, subtotals, payment selection (`M-Pesa`, `Card`, `Cash`), receipts, and recent order history.
@@ -76,7 +77,7 @@ Features an infinitely swipeable cocktail showcase with studio photography and d
 │   ├── first-frame.webp        # OpenGraph / Twitter preview image
 │   └── site.webmanifest        # Web app manifest
 ├── src/
-│   ├── assets/images/          # 39 studio drink photos + 2 Story comic panels
+│   ├── assets/images/          # 39 studio drink photos + bar interior WebP + 6 Kenyan comic panels
 │   ├── components/
 │   │   ├── BrandIcons.tsx      # Social and payment badges
 │   │   ├── CocktailShowcase.tsx # Infinite swipeable home stage

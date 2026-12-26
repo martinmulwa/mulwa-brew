@@ -9,6 +9,7 @@ import { FlyingGlass, type ActiveFlight } from './components/FlyingGlass';
 import { type PageRoute } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { MenuPanel } from './components/OverlayPanels';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import {
   resolveSlideDirection,
   stepIndex,
@@ -37,23 +38,80 @@ import {
   getDrinkBySlug,
   type TeaDefinition,
 } from './lib/teas';
+type LazyRouteKey = Exclude<PageRoute, 'home'> | 'cocktail-detail';
+
+const ROUTE_LOADERS: Record<LazyRouteKey, () => Promise<Record<string, unknown>>> = {
+  'cocktail-detail': () => import('./pages/CocktailDetailPage'),
+  cocktails: () => import('./pages/CocktailsPage'),
+  story: () => import('./pages/StoryPage'),
+  tab: () => import('./pages/TabPage'),
+  visit: () => import('./pages/VisitPage'),
+  voices: () => import('./pages/VoicesPage'),
+};
+
+const routeModulePromises = new Map<LazyRouteKey, Promise<Record<string, unknown>>>();
+
+function loadRouteModule<T>(route: LazyRouteKey, retries = 1): Promise<T> {
+  const existing = routeModulePromises.get(route);
+  if (existing) {
+    return existing as Promise<T>;
+  }
+
+  const attempt = (remaining: number): Promise<Record<string, unknown>> =>
+    ROUTE_LOADERS[route]().catch((error) => {
+      if (remaining > 0) {
+        return new Promise<Record<string, unknown>>((resolve, reject) => {
+          window.setTimeout(() => {
+            attempt(remaining - 1).then(resolve, reject);
+          }, 250);
+        });
+      }
+      routeModulePromises.delete(route);
+      throw error;
+    });
+
+  const promise = attempt(retries);
+  routeModulePromises.set(route, promise);
+  return promise as Promise<T>;
+}
+
+function prefetchRoute(route: PageRoute | 'cocktail-detail'): void {
+  if (route === 'home') return;
+  loadRouteModule(route, 0).catch(() => {
+    // Speculative hover/focus prefetch should never raise an unhandled rejection.
+    routeModulePromises.delete(route);
+  });
+}
+
 const CocktailDetailPage = lazy(() =>
-  import('./pages/CocktailDetailPage').then((m) => ({ default: m.CocktailDetailPage }))
+  loadRouteModule<typeof import('./pages/CocktailDetailPage')>('cocktail-detail').then((m) => ({
+    default: m.CocktailDetailPage,
+  }))
 );
 const CocktailsPage = lazy(() =>
-  import('./pages/CocktailsPage').then((m) => ({ default: m.CocktailsPage }))
+  loadRouteModule<typeof import('./pages/CocktailsPage')>('cocktails').then((m) => ({
+    default: m.CocktailsPage,
+  }))
 );
 const StoryPage = lazy(() =>
-  import('./pages/StoryPage').then((m) => ({ default: m.StoryPage }))
+  loadRouteModule<typeof import('./pages/StoryPage')>('story').then((m) => ({
+    default: m.StoryPage,
+  }))
 );
 const TabPage = lazy(() =>
-  import('./pages/TabPage').then((m) => ({ default: m.TabPage }))
+  loadRouteModule<typeof import('./pages/TabPage')>('tab').then((m) => ({
+    default: m.TabPage,
+  }))
 );
 const VisitPage = lazy(() =>
-  import('./pages/VisitPage').then((m) => ({ default: m.VisitPage }))
+  loadRouteModule<typeof import('./pages/VisitPage')>('visit').then((m) => ({
+    default: m.VisitPage,
+  }))
 );
 const VoicesPage = lazy(() =>
-  import('./pages/VoicesPage').then((m) => ({ default: m.VoicesPage }))
+  loadRouteModule<typeof import('./pages/VoicesPage')>('voices').then((m) => ({
+    default: m.VoicesPage,
+  }))
 );
 
 const ROUTE_TITLES: Record<PageRoute, string> = {
@@ -68,7 +126,7 @@ const ROUTE_TITLES: Record<PageRoute, string> = {
 const ROUTE_DESCRIPTIONS: Record<PageRoute, string> = {
   home: 'Swipe infinitely through thirty-nine Mulwa Brews botanical cocktails and zero-proof pours with studio photography and fast responsive controls. Build your tab in Kilimani.',
   cocktails: 'Browse thirty-nine botanical cocktails and zero-proof coolers at Mulwa Brews in Kilimani, Nairobi. Filter by style and build your tab.',
-  story: 'Learn the craft, Kenyan botanical sourcing, and bar philosophy behind Mulwa Brews on Argwings Kodhek Road, Kilimani — told with hand-drawn newspaper comic panels.',
+  story: 'Learn the craft, Kenyan botanical sourcing, and bar philosophy behind Mulwa Brews on Argwings Kodhek Road, Kilimani — with bar photography and rotating Kenyan newspaper comic panels.',
   voices: 'Read what Nairobi regulars say about Mulwa Brews cocktails, zero-proof pours, and patio nights in Kilimani.',
   visit: 'Find Mulwa Brews on Argwings Kodhek Road, Kilimani, Nairobi. Check opening hours, contact details, and reserve a table.',
   tab: 'Review your selected cocktails, choose a payment method, place your order, and view recent receipts at Mulwa Brews.',
@@ -102,6 +160,7 @@ export default function App() {
   const [badgePopKey, setBadgePopKey] = useState(0);
   const [badgeIsFirst, setBadgeIsFirst] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [detailBackRoute, setDetailBackRoute] = useState<PageRoute>('cocktails');
 
   const cartCount = getCartCount(cartItems);
   const currentDrink = ALL_DRINKS[activeTeaIndex] ?? ALL_DRINKS[0];
@@ -196,15 +255,18 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const navigateToDrink = useCallback((slug: string) => {
+  const navigateToDrink = useCallback((slug: string, fromRoute?: PageRoute) => {
     setMenuOpen(false);
+    const originRoute: PageRoute =
+      fromRoute ?? (route === 'cocktail-detail' ? detailBackRoute : route);
+    setDetailBackRoute(originRoute);
     const path = getCocktailPath(slug);
     if (window.location.pathname !== path || window.location.hash) {
-      window.history.pushState(null, '', path);
+      window.history.pushState({ fromRoute: originRoute }, '', path);
     }
     setLocation({ route: 'cocktail-detail', drinkSlug: slug });
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  }, [route, detailBackRoute]);
 
   const handleSelectHeroDrink = useCallback(
     (idx: number, explicitDirection?: SlideDirection) => {
@@ -350,6 +412,7 @@ export default function App() {
         badgeIsFirst={badgeIsFirst}
         basketRef={basketRef}
         onNavigate={navigate}
+        onPrefetchRoute={prefetchRoute}
         onToggleMenu={() => setMenuOpen((o) => !o)}
       />
 
@@ -378,58 +441,65 @@ export default function App() {
             addBtnRef={addBtnRef}
             onSelectIndex={handleSelectHeroDrink}
             onAddCurrentDrink={handleAddCurrentDrink}
-            onNavigateToDrink={navigateToDrink}
+            onNavigateToDrink={(slug) => navigateToDrink(slug, 'home')}
           />
           <FlyingGlass flights={flights} onLand={handleFlightLand} />
         </>
       ) : (
-        <Suspense fallback={<main className="min-h-[100dvh] w-full" style={{ backgroundColor: '#fff6ea' }} />}>
-          {route === 'cocktails' && (
-            <CocktailsPage
-              onAddDrink={incrementCartImmediate}
-              onSelectDrink={navigateToDrink}
-              onNavigate={navigate}
-            />
-          )}
-          {route === 'cocktail-detail' && (
-            <CocktailDetailPage
-              drink={(location.drinkSlug && getDrinkBySlug(location.drinkSlug)) || ALL_DRINKS[0]}
-              onAddDrink={(drink, qty) => {
-                setCartItems((prev) => {
-                  let next = prev;
-                  for (let i = 0; i < qty; i += 1) {
-                    next = addItemToCart(next, drink.id);
-                  }
-                  return next;
-                });
-                setBasketSquashKey((k) => k + 1);
-                setBadgeIsFirst(cartCount === 0);
-                setBadgePopKey((k) => k + 1);
-              }}
-              onSelectDrink={navigateToDrink}
-              onNavigate={navigate}
-            />
-          )}
-          {route === 'story' && (
-            <StoryPage onNavigate={navigate} onSelectDrink={navigateToDrink} />
-          )}
-          {route === 'voices' && (
-            <VoicesPage onNavigate={navigate} onSelectDrink={navigateToDrink} />
-          )}
-          {route === 'visit' && <VisitPage onNavigate={navigate} />}
-          {route === 'tab' && (
-            <TabPage
-              items={cartItems}
-              onUpdateQty={(id, delta) =>
-                setCartItems((prev) => updateCartQuantity(prev, id, delta))
-              }
-              onRemove={(id) => setCartItems((prev) => removeCartItem(prev, id))}
-              onClearCart={handleClearCart}
-              onSelectDrink={navigateToDrink}
-              onNavigate={navigate}
-            />
-          )}
-        </Suspense>
+        <RouteErrorBoundary
+          resetKey={`${route}:${location.drinkSlug ?? ''}`}
+          onGoHome={() => navigate('home')}
+        >
+          <Suspense fallback={<main className="min-h-[100dvh] w-full" style={{ backgroundColor: '#fff6ea' }} />}>
+            {route === 'cocktails' && (
+              <CocktailsPage
+                onAddDrink={incrementCartImmediate}
+                onSelectDrink={navigateToDrink}
+                onNavigate={navigate}
+              />
+            )}
+            {route === 'cocktail-detail' && (
+              <CocktailDetailPage
+                drink={(location.drinkSlug && getDrinkBySlug(location.drinkSlug)) || ALL_DRINKS[0]}
+                onAddDrink={(drink, qty) => {
+                  setCartItems((prev) => {
+                    let next = prev;
+                    for (let i = 0; i < qty; i += 1) {
+                      next = addItemToCart(next, drink.id);
+                    }
+                    return next;
+                  });
+                  setBasketSquashKey((k) => k + 1);
+                  setBadgeIsFirst(cartCount === 0);
+                  setBadgePopKey((k) => k + 1);
+                }}
+                onSelectDrink={(slug) => navigateToDrink(slug, detailBackRoute)}
+                onNavigate={navigate}
+                backRoute={detailBackRoute}
+                onBack={() => navigate(detailBackRoute)}
+              />
+            )}
+            {route === 'story' && (
+              <StoryPage onNavigate={navigate} onSelectDrink={navigateToDrink} />
+            )}
+            {route === 'voices' && (
+              <VoicesPage onNavigate={navigate} onSelectDrink={navigateToDrink} />
+            )}
+            {route === 'visit' && <VisitPage onNavigate={navigate} />}
+            {route === 'tab' && (
+              <TabPage
+                items={cartItems}
+                onUpdateQty={(id, delta) =>
+                  setCartItems((prev) => updateCartQuantity(prev, id, delta))
+                }
+                onRemove={(id) => setCartItems((prev) => removeCartItem(prev, id))}
+                onClearCart={handleClearCart}
+                onSelectDrink={navigateToDrink}
+                onNavigate={navigate}
+              />
+            )}
+          </Suspense>
+        </RouteErrorBoundary>
       )}
     </div>
   );

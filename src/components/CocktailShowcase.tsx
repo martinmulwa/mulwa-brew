@@ -18,6 +18,7 @@ import {
 } from '../lib/carousel';
 import { getDrinkVisualTheme } from '../lib/drinkPhotos';
 import { formatPrice, type SceneLayout } from '../lib/math';
+import { getCocktailPath } from '../lib/routes';
 import type { TeaDefinition } from '../lib/teas';
 import { DrinkPhoto } from './DrinkPhoto';
 import { BasketIcon } from './Icons';
@@ -77,6 +78,7 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
   addBtnRef,
   onSelectIndex,
   onAddCurrentDrink,
+  onNavigateToDrink,
 }) => {
   const metrics = useMemo(
     () => computeShowcaseMetrics(layout.width, layout.height),
@@ -116,7 +118,7 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
   const wheelCooldownRef = useRef(0);
   const wheelResetTimerRef = useRef<number | null>(null);
 
-  // Preload adjacent slides in two staggered waves so initial hero LCP gets full bandwidth.
+  // Preload adjacent slides during browser idle time so initial hero LCP gets full bandwidth.
   useEffect(() => {
     const preload = (offsets: readonly number[]) => {
       for (const offset of offsets) {
@@ -130,11 +132,37 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
         img.src = theme.photoSrc;
       }
     };
-    const nearTimer = window.setTimeout(() => preload([-1, 1]), 160);
-    const farTimer = window.setTimeout(() => preload([-2, 2, -3, 3]), 550);
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let cancelled = false;
+    const nearTimer = window.setTimeout(() => {
+      if (!cancelled) preload([-1, 1]);
+    }, 180);
+    let farIdleId: number | null = null;
+    let farTimer: number | null = null;
+    if (typeof w.requestIdleCallback === 'function') {
+      farIdleId = w.requestIdleCallback(
+        () => {
+          if (!cancelled) preload([-2, 2, -3, 3]);
+        },
+        { timeout: 1200 }
+      );
+    } else {
+      farTimer = window.setTimeout(() => {
+        if (!cancelled) preload([-2, 2, -3, 3]);
+      }, 650);
+    }
     return () => {
+      cancelled = true;
       window.clearTimeout(nearTimer);
-      window.clearTimeout(farTimer);
+      if (farIdleId !== null && typeof w.cancelIdleCallback === 'function') {
+        w.cancelIdleCallback(farIdleId);
+      }
+      if (farTimer !== null) {
+        window.clearTimeout(farTimer);
+      }
     };
   }, [activeIndex, count, drinks]);
 
@@ -659,7 +687,18 @@ export const CocktailShowcase: React.FC<CocktailShowcaseProps> = ({
                       : 'text-[28px] lg:text-[34px]'
                 }`}
               >
-                {currentDrink.name}
+                <a
+                  href={getCocktailPath(currentDrink.slug)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateToDrink(currentDrink.slug);
+                  }}
+                  aria-label={`View ${currentDrink.name} details`}
+                  data-testid="showcase-drink-link"
+                  className="text-inherit no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#2b0d07]/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b0d07]"
+                >
+                  {currentDrink.name}
+                </a>
               </h1>
               <span className="font-display font-bold text-sm sm:text-base lg:text-lg tabular-nums whitespace-nowrap shrink-0 text-[#2b0d07]">
                 {formatPrice(currentDrink.priceCents)}

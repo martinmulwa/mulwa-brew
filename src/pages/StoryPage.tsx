@@ -3,13 +3,13 @@
  * Developed by MULWA (Kilimani, Nairobi, Kenya)
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getDrinkVisualTheme } from '../lib/drinkPhotos';
 import { getCocktailPath } from '../lib/routes';
+import { KENYAN_STORY_COMICS, pickNextStoryComicIndex } from '../lib/storyComics';
 import { ALL_DRINKS, TEAS } from '../lib/teas';
-import comicStoryBarSceneImg from '../assets/images/andy_capp_patio_v1_1798185491795.webp';
-import comicStoryBotanicalsImg from '../assets/images/andy_capp_prep_v1_1798185491377.webp';
+import storyBarInteriorImg from '../assets/images/story_bar_interior.webp';
 import { DrinkPhoto } from '../components/DrinkPhoto';
 import { Footer, type PageRoute } from '../components/Footer';
 
@@ -18,7 +18,11 @@ interface StoryPageProps {
   onSelectDrink: (slug: string) => void;
 }
 
-export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink }) => (
+export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink }) => {
+  const [comicIndex] = useState<number>(() => pickNextStoryComicIndex());
+  const activeComic = KENYAN_STORY_COMICS[comicIndex] ?? KENYAN_STORY_COMICS[0];
+
+  return (
   <main
     className="min-h-[100dvh] w-full flex flex-col"
     style={{ backgroundColor: '#fff6ea', color: '#2b0d07' }}
@@ -57,11 +61,16 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
         </div>
       </div>
       <div className="lg:col-span-6">
-        <div className="w-full aspect-[4/3] bg-[#f7f2e3] border border-[#2b0d07]/14 overflow-hidden">
+        <div className="w-full aspect-[3/2] bg-[#2b0d07] border border-[#2b0d07]/14 overflow-hidden">
           <img
-            src={comicStoryBarSceneImg}
-            alt="Andy Capp-style vintage newspaper comic panel set on a sunny Kilimani garden patio with traffic peeking over the hedge. A woman in sunglasses holding a coupe points at a tiny potted mint plant and asks: Grown hours away from here? A bartender holding a brass watering can gestures toward the traffic and replies: From Limuru, in traffic, yes."
-            className="w-full h-full object-contain block"
+            src={storyBarInteriorImg}
+            alt="Warm evening interior of the bar with backlit bottle shelves, timber stools, deep red lounge seating, and a lit blue pool table"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            width={1100}
+            height={733}
+            className="w-full h-full object-cover object-center block"
           />
         </div>
       </div>
@@ -105,8 +114,12 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
       <div className="lg:col-span-5">
         <div className="w-full aspect-[4/3] bg-[#f7f2e3] border border-[#2b0d07]/14 overflow-hidden">
           <img
-            src={comicStoryBotanicalsImg}
-            alt="Andy Capp-style vintage newspaper comic panel set in a sunlit botanical prep kitchen filled with crates of mangoes, limes, ginger, and hanging herbs. A proud mixologist beside a coiled glass clarifier dripping one clear drop says: Six hours. Clarified crystal clear. A skeptical Kenyan farmer in a sunhat and rubber boots replies: My tap does that free."
+            src={activeComic.src}
+            alt={activeComic.alt}
+            width={860}
+            height={642}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-contain block"
           />
         </div>
@@ -178,4 +191,5 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onSelectDrink 
 
     <Footer onNavigate={onNavigate} />
   </main>
-);
+  );
+};

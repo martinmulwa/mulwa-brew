@@ -57,6 +57,8 @@ export const DrinkPhoto: React.FC<DrinkPhotoProps> = ({
     <img
       src={src}
       alt={resolvedAlt}
+      width={720}
+      height={964}
       draggable={false}
       referrerPolicy="no-referrer"
       loading={loading}

@@ -21,6 +21,7 @@ interface NavbarProps {
   badgeIsFirst: boolean;
   basketRef: React.RefObject<HTMLSpanElement | null>;
   onNavigate: (route: PageRoute) => void;
+  onPrefetchRoute?: (route: PageRoute) => void;
   onToggleMenu: () => void;
 }
 
@@ -41,6 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   badgeIsFirst,
   basketRef,
   onNavigate,
+  onPrefetchRoute,
   onToggleMenu,
 }) => {
   const { isUpright, u, navHeight, width, height } = layout;
@@ -108,6 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   e.preventDefault();
                   onNavigate(item.id);
                 }}
+                onMouseEnter={() => onPrefetchRoute?.(item.id)}
+                onFocus={() => onPrefetchRoute?.(item.id)}
                 aria-current={active ? 'page' : undefined}
                 data-active={active ? 'true' : undefined}
                 className="bb-nav-link font-display font-bold uppercase tracking-[0.08em] cursor-pointer no-underline whitespace-nowrap"
@@ -135,6 +139,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('tab')}
+          onMouseEnter={() => onPrefetchRoute?.('tab')}
+          onFocus={() => onPrefetchRoute?.('tab')}
           aria-label={formatCartAccessibleLabel(cartCount)}
           aria-current={currentRoute === 'tab' ? 'page' : undefined}
           className="bb-btn-coral relative flex items-center justify-center cursor-pointer font-display font-bold uppercase tracking-[0.07em] whitespace-nowrap shrink-0"

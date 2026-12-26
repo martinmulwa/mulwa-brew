@@ -17,14 +17,28 @@ interface CocktailDetailPageProps {
   onAddDrink: (drink: TeaDefinition, qty: number) => void;
   onSelectDrink: (slug: string) => void;
   onNavigate: (route: PageRoute) => void;
+  backRoute?: PageRoute;
+  onBack?: () => void;
 }
+
+const BACK_LINK_META: Record<PageRoute, { label: string; href: string }> = {
+  home: { label: 'Back to bar', href: '/' },
+  cocktails: { label: 'All cocktails', href: '/cocktails' },
+  story: { label: 'Back to story', href: '/story' },
+  voices: { label: 'Back to voices', href: '/voices' },
+  visit: { label: 'Back to visit', href: '/visit' },
+  tab: { label: 'Back to tab', href: '/tab' },
+};
 
 export const CocktailDetailPage: React.FC<CocktailDetailPageProps> = ({
   drink,
   onAddDrink,
   onSelectDrink,
   onNavigate,
+  backRoute = 'cocktails',
+  onBack,
 }) => {
+  const backLink = BACK_LINK_META[backRoute];
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -60,16 +74,20 @@ export const CocktailDetailPage: React.FC<CocktailDetailPageProps> = ({
     >
       <div className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-10 pt-24 sm:pt-32 pb-8">
         <a
-          href="/cocktails"
+          href={backLink.href}
           onClick={(e) => {
             e.preventDefault();
-            onNavigate('cocktails');
+            if (onBack) {
+              onBack();
+            } else {
+              onNavigate(backRoute);
+            }
           }}
           className="inline-flex items-center gap-2 text-sm font-medium opacity-70 hover:opacity-100 hover:text-[#e04d1f] transition-colors mb-8 no-underline"
           style={{ color: '#2b0d07' }}
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>All cocktails</span>
+          <span>{backLink.label}</span>
         </a>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

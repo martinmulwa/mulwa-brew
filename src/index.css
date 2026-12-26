@@ -64,9 +64,9 @@
   font-family: 'Lexend', system-ui, -apple-system, sans-serif;
 }
 
-.font-caption {
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-style: italic;
+.mb-cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 340px 440px;
 }
 
 .no-scrollbar {
